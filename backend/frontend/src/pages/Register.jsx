@@ -21,37 +21,36 @@ function Register() {
     };
 
     const handleSubmit = async (e) => {
-        e.preventDefault();
-        setLoading(true);
+    e.preventDefault();
+    setLoading(true);
 
-        try {
-            const response = await fetch(
-                "https://civicresolve-backend-5lj9.onrender.com/api/auth/login",
-                {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify(formData)
-                }
-            );
-
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(data.message || "Registration failed");
+    try {
+        const response = await fetch(
+            "https://civicresolve-backend-5lj9.onrender.com/api/auth/register",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(formData)
             }
+        );
 
-            alert("Registration successful! Please login.");
+        const data = await response.json();
 
-            navigate("/login");
-
-        } catch (error) {
-            alert(error.message);
-        } finally {
-            setLoading(false);
+        if (!response.ok) {
+            throw new Error(data.message || "Registration failed");
         }
-    };
+
+        alert("Registration successful! Please login.");
+        navigate("/login");
+
+    } catch (error) {
+        alert(error.message);
+    } finally {
+        setLoading(false);
+    }
+};
 
     return (
         <div className="auth-container">
