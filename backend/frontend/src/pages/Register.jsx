@@ -26,7 +26,7 @@ function Register() {
 
         try {
             const response = await fetch(
-                "http://localhost:5000/api/auth/register",
+                "https://civicresolve-backend-5lj9.onrender.com/api/auth/login",
                 {
                     method: "POST",
                     headers: {

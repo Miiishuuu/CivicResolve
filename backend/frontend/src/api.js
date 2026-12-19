@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:5000/api";
+const API_URL = "https://civicresolve-backend-5lj9.onrender.com/api";
 
 export const getToken = () => localStorage.getItem("token");
 
